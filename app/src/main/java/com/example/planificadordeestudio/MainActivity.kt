@@ -13,6 +13,14 @@ import com.google.firebase.auth.FirebaseAuth
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Recordar sesión: Firebase guarda al usuario aunque se cierre la app
+        if (FirebaseAuth.getInstance().currentUser != null) {
+            startActivity(Intent(this, ListaActivity::class.java))
+            finish()
+            return // no se carga el Login
+        }
+
         setContentView(R.layout.activity_login)
     }
 

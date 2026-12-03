@@ -27,6 +27,7 @@
     <string name="titulo_lista">Mis Sesiones de Estudio</string>
     <string name="desc_agregar">Agregar sesión de estudio</string>
     <string name="desc_ia">Asistente de estudio con IA</string>
+    <string name="desc_salir">Cerrar sesión</string>
     <string name="desc_icono_tarea">Ícono de la tarea</string>
     <string name="tarea1_titulo">Repasar Modelamiento IoT</string>
     <string name="tarea1_fecha">Hoy 19:00</string>
