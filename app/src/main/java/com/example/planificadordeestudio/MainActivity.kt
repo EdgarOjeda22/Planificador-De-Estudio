@@ -6,7 +6,9 @@ import android.util.Patterns
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +42,19 @@ class MainActivity : AppCompatActivity() {
             edtPassword.requestFocus()
             return
         }
+
+        // Pide a Firebase iniciar sesión. La respuesta llega después, en el listener
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Bienvenido, $correo", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, ListaActivity::class.java))
+                    finish() // cierra Login: con "atrás" no se vuelve a él
+                } else {
+                    // Clave incorrecta, cuenta inexistente o sin internet: se queda en Login
+                    Toast.makeText(this, "No se pudo ingresar. Revisa tu correo, contraseña y conexión", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // Abre Registro. Login queda detrás para poder volver
