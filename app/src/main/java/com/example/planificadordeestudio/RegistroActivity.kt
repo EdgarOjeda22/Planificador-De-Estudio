@@ -10,6 +10,8 @@ import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +69,24 @@ class RegistroActivity : AppCompatActivity() {
             Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT).show()
             return
         }
+
+        // Crea la cuenta en Firebase. La respuesta llega después, en el listener
+        val auth = FirebaseAuth.getInstance()
+        auth.createUserWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Cuenta creada, $nombre. Modalidad: $modalidad", Toast.LENGTH_LONG).show()
+                    auth.signOut() // Firebase inicia sesión solo al registrar: se cierra
+                    finish()       // vuelve al Login
+                } else if (tarea.exception is FirebaseAuthUserCollisionException) {
+                    // El correo ya está registrado
+                    edtCorreo.error = "Este correo ya tiene una cuenta"
+                    edtCorreo.requestFocus()
+                } else {
+                    // Otro error, por ejemplo sin internet
+                    Toast.makeText(this, "No se pudo crear la cuenta: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // Cierra Registro y vuelve al Login
