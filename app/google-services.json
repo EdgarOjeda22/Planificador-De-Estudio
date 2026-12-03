@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "775530039315",
+    "project_id": "miproyectoapp1",
+    "storage_bucket": "miproyectoapp1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:775530039315:android:d9a58339a4b4d41aae57e6",
+        "android_client_info": {
+          "package_name": "com.example.planificadordeestudio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATd2ol3LGoUGg3obNo8mdh4ZySman0dZc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
