@@ -1,12 +1,14 @@
 package com.example.planificadordeestudio
 
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class RegistroActivity : AppCompatActivity() {
@@ -32,6 +34,39 @@ class RegistroActivity : AppCompatActivity() {
         val clave = edtPassword.text.toString()
         val repetirClave = edtConfirmar.text.toString()
         val modalidad = rbElegido.text.toString()
+
+        // Cada error se muestra en su campo y return detiene el registro
+        if (nombre.isEmpty()) {
+            edtNombre.error = "Ingresa tu nombre"
+            edtNombre.requestFocus()
+            return
+        }
+        if (correo.isEmpty()) {
+            edtCorreo.error = "Ingresa tu correo"
+            edtCorreo.requestFocus()
+            return
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            edtCorreo.error = "El correo no es válido"
+            edtCorreo.requestFocus()
+            return
+        }
+        // Firebase exige mínimo 6 caracteres
+        if (clave.length < 6) {
+            edtPassword.error = "La contraseña debe tener al menos 6 caracteres"
+            edtPassword.requestFocus()
+            return
+        }
+        if (repetirClave != clave) {
+            edtConfirmar.error = "Las contraseñas no coinciden"
+            edtConfirmar.requestFocus()
+            return
+        }
+        // El CheckBox no es un campo de texto, así que se avisa con un Toast
+        if (!chkTerminos.isChecked) {
+            Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT).show()
+            return
+        }
     }
 
     // Cierra Registro y vuelve al Login
