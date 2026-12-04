@@ -84,7 +84,6 @@
             android:text="@string/btn_marcar_completada"
             android:onClick="btnMarcarCompletadaOnClick" />
 
-
         <Button
             android:id="@+id/btnEliminar"
             android:layout_width="match_parent"

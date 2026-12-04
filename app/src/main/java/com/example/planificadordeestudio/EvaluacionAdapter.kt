@@ -10,47 +10,50 @@ import androidx.recyclerview.widget.RecyclerView
 
 // El adaptador recibe la lista y arma una fila (item_evaluacion) por cada evaluación
 class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
-    RecyclerView.Adapter<EvaluacionAdapter.EvaluacionViewHolder>() {
-
+    RecyclerView.Adapter<EvaluacionAdapter.FilaViewHolder>()
+{
     // El ViewHolder guarda los componentes de una fila
-    class EvaluacionViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val txtRamo: TextView = itemView.findViewById(R.id.txtRamo)
-        val txtTipoFecha: TextView = itemView.findViewById(R.id.txtTipoFecha)
-        val txtHoras: TextView = itemView.findViewById(R.id.txtHoras)
-        val btnSumarHora: Button = itemView.findViewById(R.id.btnSumarHora)
+    class FilaViewHolder(view: View) : RecyclerView.ViewHolder(view)
+    {
+        val txtRamo: TextView = view.findViewById(R.id.txtRamo)
+        val txtTipoFecha: TextView = view.findViewById(R.id.txtTipoFecha)
+        val txtHoras: TextView = view.findViewById(R.id.txtHoras)
+        val btnSumarHora: Button = view.findViewById(R.id.btnSumarHora)
     }
 
     // Crea la vista de una fila a partir del XML
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EvaluacionViewHolder {
-        val vista = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_evaluacion, parent, false)
-        return EvaluacionViewHolder(vista)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilaViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_evaluacion, parent, false)
+        return FilaViewHolder(view)
+    }
+
+    // Cantidad de filas
+    override fun getItemCount(): Int {
+        return evaluaciones.size
     }
 
     // Llena la fila con los datos de la evaluación en esa posición
-    override fun onBindViewHolder(holder: EvaluacionViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
         val evaluacion = evaluaciones[position]
         holder.txtRamo.text = evaluacion.ramo
         holder.txtTipoFecha.text = "${evaluacion.tipo} · ${evaluacion.fecha}"
         holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
 
-        // Botón +1 h: suma una hora solo a esta fila y la redibuja
+        // Botón +1 h: suma una hora solo a esta fila y muestra el número nuevo
         holder.btnSumarHora.setOnClickListener {
-            evaluacion.horasEstudiadas++
-            notifyItemChanged(holder.adapterPosition)
+            evaluacion.horasEstudiadas = evaluacion.horasEstudiadas + 1
+            holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
         }
 
         // Tocar la fila completa: abre el Detalle con todos sus datos
         holder.itemView.setOnClickListener {
-            val intent = Intent(holder.itemView.context, DetalleActivity::class.java)
+            val contexto = holder.itemView.context
+            val intent = Intent(contexto, DetalleActivity::class.java)
             intent.putExtra("ramo", evaluacion.ramo)
             intent.putExtra("tipo", evaluacion.tipo)
             intent.putExtra("fecha", evaluacion.fecha)
             intent.putExtra("horas", evaluacion.horasEstudiadas)
-            holder.itemView.context.startActivity(intent)
+            contexto.startActivity(intent)
         }
     }
-
-    // Cantidad de filas
-    override fun getItemCount(): Int = evaluaciones.size
 }
