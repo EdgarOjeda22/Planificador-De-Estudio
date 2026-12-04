@@ -35,7 +35,7 @@
                 android:src="@android:drawable/ic_menu_close_clear_cancel"
                 android:background="@android:color/transparent"
                 android:contentDescription="@string/desc_cerrar_ia"
-                android:onClick="cerrarIa" />
+                android:onClick="btnCerrarIaOnClick" />
 
         </LinearLayout>
 
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/btn_preguntar_ia"
-            android:onClick="preguntar" />
+            android:onClick="btnPreguntarIaOnClick" />
 
         <TextView
             android:layout_width="wrap_content"

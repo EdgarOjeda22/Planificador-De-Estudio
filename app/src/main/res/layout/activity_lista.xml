@@ -30,7 +30,7 @@
             android:src="@android:drawable/star_big_on"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_ia"
-            android:onClick="irAIa" />
+            android:onClick="btnIrIaOnClick" />
 
         <ImageButton
             android:id="@+id/btnIrAgregar"
@@ -39,7 +39,7 @@
             android:src="@android:drawable/ic_input_add"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_agregar"
-            android:onClick="irAAgregar" />
+            android:onClick="btnIrAgregarOnClick" />
 
         <ImageButton
             android:id="@+id/btnCerrarSesion"
@@ -48,7 +48,7 @@
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_cerrar_sesion"
-            android:onClick="cerrarSesion" />
+            android:onClick="btnCerrarSesionOnClick" />
 
     </LinearLayout>
 

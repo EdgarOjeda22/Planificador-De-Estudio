@@ -5,39 +5,42 @@ import android.view.View
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class AgregarActivity : AppCompatActivity() {
-
-    // Componentes de la pantalla
-    lateinit var spnTipo: Spinner
-    lateinit var edtBuscar: EditText
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_agregar)
-
-        // Se traen los componentes del XML
-        spnTipo = findViewById(R.id.spnTipo)
-        edtBuscar = findViewById(R.id.edtBuscar)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
     }
 
-    // Botón "Buscar": valida el campo y muestra la opción del Spinner y lo buscado
-    fun buscar(view: View) {
+    fun btnBuscarOnClick(view: View)
+    {
+        val edtBuscar = findViewById<EditText>(R.id.edtBuscar)
+        val spnTipo = findViewById<Spinner>(R.id.spnTipo)
+        val busqueda = edtBuscar.text.toString().trim()
         val tipo = spnTipo.selectedItem.toString()
-        val buscado = edtBuscar.text.toString().trim()
 
-        if (buscado.isEmpty()) {
+        if (busqueda.isEmpty())
+        {
             edtBuscar.error = "Escribe el ramo que quieres buscar"
             edtBuscar.requestFocus()
             return
         }
 
-        Toast.makeText(this, "Buscando $tipo de $buscado", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "$tipo: $busqueda", Toast.LENGTH_SHORT).show()
     }
 
-    // Botón "Volver": cierra Agregar y regresa a la Lista
-    fun volver(view: View) {
+    fun btnVolverOnClick(view: View)
+    {
         finish()
     }
 }

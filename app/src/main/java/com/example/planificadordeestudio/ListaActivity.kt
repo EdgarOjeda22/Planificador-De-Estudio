@@ -3,7 +3,10 @@ package com.example.planificadordeestudio
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
@@ -11,10 +14,16 @@ import com.google.firebase.auth.FirebaseAuth
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_lista)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
         // Datos de la lista (escritos en el código)
-        val evaluaciones = mutableListOf(
+        val evaluaciones = listOf(
             Evaluacion("Aplicaciones Móviles para IoT", "Prueba", "Lunes 07/12", 3),
             Evaluacion("Base de Datos", "Tarea", "Martes 08/12", 1),
             Evaluacion("Inglés Técnico", "Exposición", "Miércoles 09/12", 2),
@@ -29,20 +38,24 @@ class ListaActivity : AppCompatActivity() {
         rvEvaluaciones.adapter = EvaluacionAdapter(evaluaciones)
     }
 
-    // Botón "+": abre la pantalla Agregar
-    fun irAAgregar(view: View) {
-        startActivity(Intent(this, AgregarActivity::class.java))
+    fun btnIrAgregarOnClick(view: View)
+    {
+        val intent = Intent(this, AgregarActivity::class.java)
+        startActivity(intent)
     }
 
-    // Estrella: abre la pantalla de la IA
-    fun irAIa(view: View) {
-        startActivity(Intent(this, IaActivity::class.java))
+    fun btnIrIaOnClick(view: View)
+    {
+        val intent = Intent(this, IaActivity::class.java)
+        startActivity(intent)
     }
 
     // X: cierra la sesión en Firebase, vuelve al Login y cierra la Lista
-    fun cerrarSesion(view: View) {
+    fun btnCerrarSesionOnClick(view: View)
+    {
         FirebaseAuth.getInstance().signOut()
-        startActivity(Intent(this, MainActivity::class.java))
+        val intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
         finish()
     }
 }
