@@ -29,7 +29,8 @@
             android:layout_height="48dp"
             android:src="@android:drawable/star_big_on"
             android:background="@android:color/transparent"
-            android:contentDescription="@string/desc_ia" />
+            android:contentDescription="@string/desc_ia"
+            android:onClick="irAIa" />
 
         <ImageButton
             android:id="@+id/btnIrAgregar"
@@ -37,7 +38,17 @@
             android:layout_height="48dp"
             android:src="@android:drawable/ic_input_add"
             android:background="@android:color/transparent"
-            android:contentDescription="@string/desc_agregar" />
+            android:contentDescription="@string/desc_agregar"
+            android:onClick="irAAgregar" />
+
+        <ImageButton
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/desc_cerrar_sesion"
+            android:onClick="cerrarSesion" />
 
     </LinearLayout>
 
@@ -50,6 +61,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:id="@+id/contenedorTareas"
             android:paddingHorizontal="16dp">
 
             <LinearLayout

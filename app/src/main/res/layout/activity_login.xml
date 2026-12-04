@@ -62,6 +62,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/btn_ingresar"
+        android:onClick="ingresar"
         app:layout_constraintTop_toBottomOf="@id/edtPassword"
         app:layout_constraintStart_toStartOf="@id/edtPassword"
         app:layout_constraintEnd_toEndOf="@id/edtPassword" />
@@ -72,6 +73,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/btn_ir_registro"
+        android:onClick="irARegistro"
         android:textColor="@color/primario"
         app:layout_constraintTop_toBottomOf="@id/btnIngresar"
         app:layout_constraintStart_toStartOf="parent"
