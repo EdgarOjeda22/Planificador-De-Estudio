@@ -9,6 +9,8 @@ import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
 
@@ -20,6 +22,9 @@ class RegistroActivity : AppCompatActivity() {
     lateinit var rgModalidad: RadioGroup
     lateinit var chkTerminos: CheckBox
 
+    // Conexión con Firebase Authentication
+    lateinit var auth: FirebaseAuth
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_registro)
@@ -30,6 +35,8 @@ class RegistroActivity : AppCompatActivity() {
         edtConfirmar = findViewById(R.id.edtConfirmarPassword)
         rgModalidad = findViewById(R.id.rgModalidad)
         chkTerminos = findViewById(R.id.chkTerminos)
+
+        auth = FirebaseAuth.getInstance()
     }
 
     // Botón "Registrarme": valida un error a la vez
@@ -67,8 +74,22 @@ class RegistroActivity : AppCompatActivity() {
         // Se lee la opción elegida en el RadioGroup
         val modalidad = findViewById<RadioButton>(rgModalidad.checkedRadioButtonId).text.toString()
 
-        Toast.makeText(this, "Bienvenido/a $nombre, modalidad $modalidad", Toast.LENGTH_LONG).show()
-        finish()
+        // Recién con todo validado se crea la cuenta en Firebase
+        auth.createUserWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Cuenta creada: $nombre, modalidad $modalidad", Toast.LENGTH_LONG).show()
+                    // Firebase deja la sesión abierta al crear la cuenta: se cierra para que ingrese en el Login
+                    auth.signOut()
+                    finish()
+                } else if (tarea.exception is FirebaseAuthUserCollisionException) {
+                    // El correo ya tiene una cuenta: se avisa en el campo correo
+                    edtCorreo.error = "Este correo ya tiene una cuenta"
+                    edtCorreo.requestFocus()
+                } else {
+                    Toast.makeText(this, "No se pudo crear la cuenta: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // Texto "¿Ya tienes cuenta? Ingresa": vuelve al Login cerrando el Registro
