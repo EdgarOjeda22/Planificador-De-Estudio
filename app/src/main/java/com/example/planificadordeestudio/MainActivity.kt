@@ -26,6 +26,12 @@ class MainActivity : AppCompatActivity() {
         edtPassword = findViewById(R.id.edtPassword)
 
         auth = FirebaseAuth.getInstance()
+
+        // Si ya hay una sesión abierta, va directo a la Lista
+        if (auth.currentUser != null) {
+            startActivity(Intent(this, ListaActivity::class.java))
+            finish()
+        }
     }
 
     // Botón "Ingresar": valida los campos antes de entrar
