@@ -71,7 +71,9 @@
                 android:gravity="center_vertical"
                 android:background="@color/fondo_tarjeta"
                 android:padding="12dp"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="8dp"
+                android:id="@+id/fila1"
+                android:onClick="verDetalle">
 
                 <ImageView
                     android:layout_width="48dp"
@@ -111,7 +113,9 @@
                 android:gravity="center_vertical"
                 android:background="@color/fondo_tarjeta"
                 android:padding="12dp"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="8dp"
+                android:id="@+id/fila2"
+                android:onClick="verDetalle">
 
                 <ImageView
                     android:layout_width="48dp"
@@ -151,7 +155,9 @@
                 android:gravity="center_vertical"
                 android:background="@color/fondo_tarjeta"
                 android:padding="12dp"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="8dp"
+                android:id="@+id/fila3"
+                android:onClick="verDetalle">
 
                 <ImageView
                     android:layout_width="48dp"

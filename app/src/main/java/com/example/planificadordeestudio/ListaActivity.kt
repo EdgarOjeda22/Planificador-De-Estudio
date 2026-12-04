@@ -11,6 +11,32 @@ class ListaActivity : AppCompatActivity() {
         setContentView(R.layout.activity_lista)
     }
 
+    // Tocar una fila: abre el Detalle con los datos de esa fila
+    fun verDetalle(view: View) {
+        val intent = Intent(this, DetalleActivity::class.java)
+        when (view.id) {
+            R.id.fila1 -> {
+                intent.putExtra("ramo", "Modelamiento IoT")
+                intent.putExtra("tipo", "Prueba")
+                intent.putExtra("fecha", "Hoy 19:00")
+                intent.putExtra("horas", 2)
+            }
+            R.id.fila2 -> {
+                intent.putExtra("ramo", "Base de Datos")
+                intent.putExtra("tipo", "Tarea")
+                intent.putExtra("fecha", "Mañana 10:00")
+                intent.putExtra("horas", 1)
+            }
+            R.id.fila3 -> {
+                intent.putExtra("ramo", "Inglés Técnico")
+                intent.putExtra("tipo", "Exposición")
+                intent.putExtra("fecha", "Jueves 18:30")
+                intent.putExtra("horas", 0)
+            }
+        }
+        startActivity(intent)
+    }
+
     // Botón "+": abre la pantalla Agregar
     fun irAAgregar(view: View) {
         startActivity(Intent(this, AgregarActivity::class.java))
