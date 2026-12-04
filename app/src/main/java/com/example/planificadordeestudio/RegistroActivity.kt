@@ -8,92 +8,99 @@ import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
-
-    // Campos del Registro
-    lateinit var edtNombre: EditText
-    lateinit var edtCorreo: EditText
-    lateinit var edtPassword: EditText
-    lateinit var edtConfirmar: EditText
-    lateinit var rgModalidad: RadioGroup
-    lateinit var chkTerminos: CheckBox
-
-    // Conexión con Firebase Authentication
-    lateinit var auth: FirebaseAuth
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_registro)
-
-        edtNombre = findViewById(R.id.edtNombre)
-        edtCorreo = findViewById(R.id.edtCorreoRegistro)
-        edtPassword = findViewById(R.id.edtPasswordRegistro)
-        edtConfirmar = findViewById(R.id.edtConfirmarPassword)
-        rgModalidad = findViewById(R.id.rgModalidad)
-        chkTerminos = findViewById(R.id.chkTerminos)
-
-        auth = FirebaseAuth.getInstance()
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
     }
 
-    // Botón "Registrarme": valida un error a la vez
-    fun registrar(view: View) {
+    fun txtVolverLoginOnClick(view: View)
+    {
+        finish()
+    }
+
+    fun btnRegistrarOnClick(view: View)
+    {
+        //region Variables
+        val edtNombre = findViewById<EditText>(R.id.edtNombre)
+        val edtCorreo = findViewById<EditText>(R.id.edtCorreoRegistro)
+        val edtPassword = findViewById<EditText>(R.id.edtPasswordRegistro)
+        val edtConfirmar = findViewById<EditText>(R.id.edtConfirmarPassword)
+        val rgModalidad = findViewById<RadioGroup>(R.id.rgModalidad)
+        val chkTerminos = findViewById<CheckBox>(R.id.chkTerminos)
+        val rbElegido = findViewById<RadioButton>(rgModalidad.checkedRadioButtonId)
+
         val nombre = edtNombre.text.toString().trim()
         val correo = edtCorreo.text.toString().trim()
         val clave = edtPassword.text.toString()
         val confirmar = edtConfirmar.text.toString()
+        val modalidad = rbElegido.text.toString()
+        //endregion
 
-        if (nombre.isEmpty()) {
+        //region Validaciones
+        if (nombre.isEmpty())
+        {
             edtNombre.error = "Ingresa tu nombre"
             edtNombre.requestFocus()
             return
         }
-        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches())
+        {
             edtCorreo.error = "Ingresa un correo válido"
             edtCorreo.requestFocus()
             return
         }
-        if (clave.length < 6) {
+        if (clave.length < 6)
+        {
             edtPassword.error = "La clave debe tener al menos 6 caracteres"
             edtPassword.requestFocus()
             return
         }
-        if (clave != confirmar) {
+        if (clave != confirmar)
+        {
             edtConfirmar.error = "Las claves no coinciden"
             edtConfirmar.requestFocus()
             return
         }
-        if (!chkTerminos.isChecked) {
-            Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT).show()
+        if (!chkTerminos.isChecked)
+        {
+            Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_LONG).show()
             return
         }
-
-        // Se lee la opción elegida en el RadioGroup
-        val modalidad = findViewById<RadioButton>(rgModalidad.checkedRadioButtonId).text.toString()
+        //endregion
 
         // Recién con todo validado se crea la cuenta en Firebase
+        val auth = FirebaseAuth.getInstance()
         auth.createUserWithEmailAndPassword(correo, clave)
-            .addOnCompleteListener { tarea ->
-                if (tarea.isSuccessful) {
-                    Toast.makeText(this, "Cuenta creada: $nombre, modalidad $modalidad", Toast.LENGTH_LONG).show()
-                    // Firebase deja la sesión abierta al crear la cuenta: se cierra para que ingrese en el Login
+            .addOnCompleteListener(this) { entregado ->
+                if (entregado.isSuccessful)
+                {
+                    Toast.makeText(this, "Cuenta creada $nombre, modalidad $modalidad", Toast.LENGTH_LONG).show()
+                    // Firebase deja la sesión abierta al crear la cuenta: se cierra para ingresar en el Login
                     auth.signOut()
                     finish()
-                } else if (tarea.exception is FirebaseAuthUserCollisionException) {
+                } else if (entregado.exception is FirebaseAuthUserCollisionException)
+                {
                     // El correo ya tiene una cuenta: se avisa en el campo correo
-                    edtCorreo.error = "Este correo ya tiene una cuenta"
+                    edtCorreo.error = "Este correo ya tiene una cuenta asociada"
                     edtCorreo.requestFocus()
-                } else {
-                    Toast.makeText(this, "No se pudo crear la cuenta: ${tarea.exception?.message}", Toast.LENGTH_LONG).show()
+                } else
+                {
+                    Toast.makeText(this, "No se pudo crear la cuenta: ${entregado.exception?.message}", Toast.LENGTH_LONG).show()
                 }
             }
-    }
-
-    // Texto "¿Ya tienes cuenta? Ingresa": vuelve al Login cerrando el Registro
-    fun volverAlLogin(view: View) {
-        finish()
     }
 }

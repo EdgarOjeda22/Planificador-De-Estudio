@@ -116,7 +116,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/btn_registrar"
-            android:onClick="registrar" />
+            android:onClick="btnRegistrarOnClick" />
 
         <TextView
             android:id="@+id/txtVolverLogin"
@@ -125,7 +125,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:text="@string/txt_volver_login"
-            android:onClick="volverAlLogin"
+            android:onClick="txtVolverLoginOnClick"
             android:textColor="@color/primario" />
 
     </LinearLayout>
