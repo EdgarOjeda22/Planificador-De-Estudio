@@ -29,6 +29,7 @@
     <string name="desc_ia">Asistente de estudio con IA</string>
     <string name="desc_cerrar_sesion">Cerrar sesión</string>
     <string name="desc_icono_tarea">Ícono de la tarea</string>
+    <string name="btn_sumar_hora">+1 h</string>
     <string name="tarea1_titulo">Repasar Modelamiento IoT</string>
     <string name="tarea1_fecha">Hoy 19:00</string>
     <string name="tarea2_titulo">Guía Base de Datos</string>
