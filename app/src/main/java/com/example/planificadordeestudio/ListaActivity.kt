@@ -4,37 +4,28 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lista)
-    }
 
-    // Tocar una fila: abre el Detalle con los datos de esa fila
-    fun verDetalle(view: View) {
-        val intent = Intent(this, DetalleActivity::class.java)
-        when (view.id) {
-            R.id.fila1 -> {
-                intent.putExtra("ramo", "Modelamiento IoT")
-                intent.putExtra("tipo", "Prueba")
-                intent.putExtra("fecha", "Hoy 19:00")
-                intent.putExtra("horas", 2)
-            }
-            R.id.fila2 -> {
-                intent.putExtra("ramo", "Base de Datos")
-                intent.putExtra("tipo", "Tarea")
-                intent.putExtra("fecha", "Mañana 10:00")
-                intent.putExtra("horas", 1)
-            }
-            R.id.fila3 -> {
-                intent.putExtra("ramo", "Inglés Técnico")
-                intent.putExtra("tipo", "Exposición")
-                intent.putExtra("fecha", "Jueves 18:30")
-                intent.putExtra("horas", 0)
-            }
-        }
-        startActivity(intent)
+        // Datos de la lista (escritos en el código)
+        val evaluaciones = mutableListOf(
+            Evaluacion("Aplicaciones Móviles para IoT", "Prueba", "Lunes 07/12", 3),
+            Evaluacion("Base de Datos", "Tarea", "Martes 08/12", 1),
+            Evaluacion("Inglés Técnico", "Exposición", "Miércoles 09/12", 2),
+            Evaluacion("Redes Inalámbricas", "Certamen", "Jueves 10/12", 0),
+            Evaluacion("Programación Orientada a Objetos", "Examen", "Viernes 11/12", 4),
+            Evaluacion("Ciberseguridad", "Prueba", "Lunes 14/12", 1)
+        )
+
+        // El RecyclerView arma una fila por cada evaluación usando el adaptador
+        val rvEvaluaciones = findViewById<RecyclerView>(R.id.rvEvaluaciones)
+        rvEvaluaciones.layoutManager = LinearLayoutManager(this)
+        rvEvaluaciones.adapter = EvaluacionAdapter(evaluaciones)
     }
 
     // Botón "+": abre la pantalla Agregar

@@ -30,12 +30,6 @@
     <string name="desc_cerrar_sesion">Cerrar sesión</string>
     <string name="desc_icono_tarea">Ícono de la tarea</string>
     <string name="btn_sumar_hora">+1 h</string>
-    <string name="tarea1_titulo">Repasar Modelamiento IoT</string>
-    <string name="tarea1_fecha">Hoy 19:00</string>
-    <string name="tarea2_titulo">Guía Base de Datos</string>
-    <string name="tarea2_fecha">Mañana 10:00</string>
-    <string name="tarea3_titulo">Lectura Inglés Técnico</string>
-    <string name="tarea3_fecha">Jueves 18:30</string>
 
     <!-- Pantalla de agregar -->
     <string name="titulo_agregar">Buscar Evaluación</string>
