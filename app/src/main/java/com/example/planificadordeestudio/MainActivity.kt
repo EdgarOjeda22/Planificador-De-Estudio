@@ -5,7 +5,9 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
@@ -13,12 +15,17 @@ class MainActivity : AppCompatActivity() {
     lateinit var edtCorreo: EditText
     lateinit var edtPassword: EditText
 
+    // Conexión con Firebase Authentication
+    lateinit var auth: FirebaseAuth
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
         edtCorreo = findViewById(R.id.edtCorreo)
         edtPassword = findViewById(R.id.edtPassword)
+
+        auth = FirebaseAuth.getInstance()
     }
 
     // Botón "Ingresar": valida los campos antes de entrar
@@ -42,8 +49,18 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        startActivity(Intent(this, ListaActivity::class.java))
-        finish()
+        // Con los campos válidos se revisa la cuenta en Firebase
+        auth.signInWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Bienvenido/a $correo", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, ListaActivity::class.java))
+                    finish()
+                } else {
+                    // Clave incorrecta o cuenta inexistente: se queda en el Login
+                    Toast.makeText(this, "Correo o clave incorrectos", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // Texto "Regístrate": abre el Registro
