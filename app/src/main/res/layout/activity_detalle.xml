@@ -82,15 +82,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/btn_marcar_completada"
-            android:onClick="marcarCompletada" />
+            android:onClick="btnMarcarCompletadaOnClick" />
 
-        <Button
-            android:id="@+id/btnEditar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/btn_editar"
-            android:onClick="editar" />
 
         <Button
             android:id="@+id/btnEliminar"
@@ -98,7 +91,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/btn_eliminar"
-            android:onClick="eliminar" />
+            android:onClick="btnEliminarOnClick" />
+
+        <Button
+            android:id="@+id/btnVolverDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_volver"
+            android:onClick="btnVolverOnClick" />
 
     </LinearLayout>
 

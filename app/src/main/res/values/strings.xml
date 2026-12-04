@@ -52,7 +52,6 @@
     <string name="detalle_materia_ejemplo">Aplicaciones Móviles para IoT</string>
     <string name="detalle_fecha_ejemplo">Hoy, 19:00 hrs</string>
     <string name="detalle_notas_ejemplo">Revisar layouts y repasar estándar Material 3 antes de la clase.</string>
-    <string name="btn_editar">Editar</string>
     <string name="btn_eliminar">Eliminar</string>
     <string name="btn_marcar_completada">Marcar como completada</string>
 
