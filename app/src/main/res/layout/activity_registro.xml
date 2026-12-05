@@ -37,7 +37,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/hint_nombre"
-            android:inputType="textPersonName" />
+            android:inputType="textPersonName"
+            android:drawableStart="@drawable/ic_persona"
+            android:drawablePadding="8dp" />
 
         <EditText
             android:id="@+id/edtCarrera"
@@ -53,7 +55,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/hint_correo_registro"
-            android:inputType="textEmailAddress" />
+            android:inputType="textEmailAddress"
+            android:drawableStart="@drawable/ic_correo"
+            android:drawablePadding="8dp" />
 
         <EditText
             android:id="@+id/edtPasswordRegistro"
@@ -61,7 +65,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/hint_password_registro"
-            android:inputType="textPassword" />
+            android:inputType="textPassword"
+            android:maxLength="10"
+            android:drawableStart="@drawable/ic_candado"
+            android:drawablePadding="8dp" />
 
         <EditText
             android:id="@+id/edtConfirmarPassword"
@@ -69,7 +76,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/hint_confirmar_password"
-            android:inputType="textPassword" />
+            android:inputType="textPassword"
+            android:maxLength="10"
+            android:drawableStart="@drawable/ic_candado"
+            android:drawablePadding="8dp" />
 
         <TextView
             android:layout_width="wrap_content"

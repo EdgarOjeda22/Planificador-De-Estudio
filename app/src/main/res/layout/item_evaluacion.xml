@@ -12,7 +12,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:contentDescription="@string/desc_icono_tarea"
-        android:src="@mipmap/ic_launcher" />
+        android:src="@drawable/ic_libro" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -43,12 +43,39 @@
             android:textColor="@color/primario"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/txtEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/completada"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnSumarHora"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/btn_sumar_hora" />
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnSumarHora"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
+            android:maxLines="1"
+            android:text="@string/btn_sumar_hora" />
+
+        <Button
+            android:id="@+id/btnRestarHora"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
+            android:maxLines="1"
+            android:text="@string/btn_restar_hora" />
+
+    </LinearLayout>
 
 </LinearLayout>

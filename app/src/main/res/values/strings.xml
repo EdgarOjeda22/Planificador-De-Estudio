@@ -30,6 +30,7 @@
     <string name="desc_cerrar_sesion">Cerrar sesión</string>
     <string name="desc_icono_tarea">Ícono de la tarea</string>
     <string name="btn_sumar_hora">+1 h</string>
+    <string name="btn_restar_hora">-1 h</string>
 
     <!-- Pantalla de agregar -->
     <string name="titulo_agregar">Buscar Evaluación</string>
@@ -54,6 +55,7 @@
     <string name="detalle_notas_ejemplo">Revisar layouts y repasar estándar Material 3 antes de la clase.</string>
     <string name="btn_eliminar">Eliminar</string>
     <string name="btn_marcar_completada">Marcar como completada</string>
+    <string name="btn_marcar_pendiente">Marcar como pendiente</string>
 
     <!-- Pantalla de IA -->
     <string name="titulo_ia">Asistente de Estudio IA</string>

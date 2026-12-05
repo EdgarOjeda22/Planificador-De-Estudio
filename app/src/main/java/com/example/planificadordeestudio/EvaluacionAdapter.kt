@@ -18,7 +18,9 @@ class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
         val txtRamo: TextView = view.findViewById(R.id.txtRamo)
         val txtTipoFecha: TextView = view.findViewById(R.id.txtTipoFecha)
         val txtHoras: TextView = view.findViewById(R.id.txtHoras)
+        val txtEstado: TextView = view.findViewById(R.id.txtEstado)
         val btnSumarHora: Button = view.findViewById(R.id.btnSumarHora)
+        val btnRestarHora: Button = view.findViewById(R.id.btnRestarHora)
     }
 
     // Crea la vista de una fila a partir del XML
@@ -39,20 +41,36 @@ class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
         holder.txtTipoFecha.text = "${evaluacion.tipo} · ${evaluacion.fecha}"
         holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
 
+        // Si está completada se muestra el aviso; si no, el texto queda oculto
+        if (evaluacion.completada)
+        {
+            holder.txtEstado.text = "✔ Completada"
+            holder.txtEstado.visibility = View.VISIBLE
+        } else
+        {
+            holder.txtEstado.visibility = View.GONE
+        }
+
         // Botón +1 h: suma una hora solo a esta fila y muestra el número nuevo
         holder.btnSumarHora.setOnClickListener {
             evaluacion.horasEstudiadas = evaluacion.horasEstudiadas + 1
             holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
         }
 
-        // Tocar la fila completa: abre el Detalle con todos sus datos
+        // Botón -1 h: resta una hora, sin bajar de 0
+        holder.btnRestarHora.setOnClickListener {
+            if (evaluacion.horasEstudiadas > 0)
+            {
+                evaluacion.horasEstudiadas = evaluacion.horasEstudiadas - 1
+                holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
+            }
+        }
+
+        // Tocar la fila completa: abre el Detalle indicando qué posición se tocó
         holder.itemView.setOnClickListener {
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
-            intent.putExtra("ramo", evaluacion.ramo)
-            intent.putExtra("tipo", evaluacion.tipo)
-            intent.putExtra("fecha", evaluacion.fecha)
-            intent.putExtra("horas", evaluacion.horasEstudiadas)
+            intent.putExtra("posicion", holder.adapterPosition)
             contexto.startActivity(intent)
         }
     }

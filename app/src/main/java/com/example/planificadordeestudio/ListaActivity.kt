@@ -12,6 +12,21 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
 
 class ListaActivity : AppCompatActivity() {
+
+    // La lista se guarda aquí para que el Detalle pueda eliminar o marcar una evaluación
+    companion object {
+        val evaluaciones = mutableListOf(
+            Evaluacion("Aplicaciones Móviles para IoT", "Prueba", "Lunes 07/12", 3),
+            Evaluacion("Base de Datos", "Tarea", "Martes 08/12", 1),
+            Evaluacion("Inglés Técnico", "Exposición", "Miércoles 09/12", 2),
+            Evaluacion("Redes Inalámbricas", "Certamen", "Jueves 10/12", 0),
+            Evaluacion("Programación Orientada a Objetos", "Examen", "Viernes 11/12", 4),
+            Evaluacion("Ciberseguridad", "Prueba", "Lunes 14/12", 1)
+        )
+    }
+
+    private lateinit var adaptador: EvaluacionAdapter
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -22,20 +37,17 @@ class ListaActivity : AppCompatActivity() {
             insets
         }
 
-        // Datos de la lista (escritos en el código)
-        val evaluaciones = listOf(
-            Evaluacion("Aplicaciones Móviles para IoT", "Prueba", "Lunes 07/12", 3),
-            Evaluacion("Base de Datos", "Tarea", "Martes 08/12", 1),
-            Evaluacion("Inglés Técnico", "Exposición", "Miércoles 09/12", 2),
-            Evaluacion("Redes Inalámbricas", "Certamen", "Jueves 10/12", 0),
-            Evaluacion("Programación Orientada a Objetos", "Examen", "Viernes 11/12", 4),
-            Evaluacion("Ciberseguridad", "Prueba", "Lunes 14/12", 1)
-        )
-
         // El RecyclerView arma una fila por cada evaluación usando el adaptador
         val rvEvaluaciones = findViewById<RecyclerView>(R.id.rvEvaluaciones)
         rvEvaluaciones.layoutManager = LinearLayoutManager(this)
-        rvEvaluaciones.adapter = EvaluacionAdapter(evaluaciones)
+        adaptador = EvaluacionAdapter(evaluaciones)
+        rvEvaluaciones.adapter = adaptador
+    }
+
+    // Al volver del Detalle se redibuja la lista (por si se eliminó o completó algo)
+    override fun onResume() {
+        super.onResume()
+        adaptador.notifyDataSetChanged()
     }
 
     fun btnIrAgregarOnClick(view: View)

@@ -63,9 +63,9 @@ class RegistroActivity : AppCompatActivity() {
             edtCorreo.requestFocus()
             return
         }
-        if (clave.length < 6)
+        if (clave.length < 6 || clave.length > 10)
         {
-            edtPassword.error = "La clave debe tener al menos 6 caracteres"
+            edtPassword.error = "La clave debe tener entre 6 y 10 caracteres"
             edtPassword.requestFocus()
             return
         }
