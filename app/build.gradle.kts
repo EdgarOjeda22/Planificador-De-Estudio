@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.recyclerview)
     implementation(platform(libs.firebase.bom)) // el BOM define las versiones de Firebase
     implementation(libs.firebase.auth)          // autenticación
     testImplementation(libs.junit)

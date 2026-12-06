@@ -7,4 +7,5 @@
     <color name="fondo_tarjeta">#FF1E2227</color>
     <color name="texto_principal">#FFECECEC</color>
     <color name="texto_secundario">#FFB0B4B9</color>
+    <color name="completada">#FF81C784</color>
 </resources>

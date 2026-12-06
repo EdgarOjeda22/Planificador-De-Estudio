@@ -7,4 +7,5 @@
     <color name="fondo_tarjeta">#FFFFFFFF</color>
     <color name="texto_principal">#FF1C1C1C</color>
     <color name="texto_secundario">#FF5F6368</color>
+    <color name="completada">#FF2E7D32</color>
 </resources>
