@@ -43,10 +43,13 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
+    implementation(libs.androidx.activity.ktx) // para lifecycleScope
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
     implementation(platform(libs.firebase.bom)) // el BOM define las versiones de Firebase
     implementation(libs.firebase.auth)          // autenticación
+    implementation(libs.firebase.firestore)     // base de datos
+    implementation(libs.firebase.ai)            // Gemini (Firebase AI Logic)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

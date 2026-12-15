@@ -3,6 +3,7 @@ package com.example.planificadordeestudio
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,20 +11,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ListaActivity : AppCompatActivity() {
 
-    // La lista se guarda aquí para que el Detalle pueda eliminar o marcar una evaluación
-    companion object {
-        val evaluaciones = mutableListOf(
-            Evaluacion("Aplicaciones Móviles para IoT", "Prueba", "Lunes 07/12", 3),
-            Evaluacion("Base de Datos", "Tarea", "Martes 08/12", 1),
-            Evaluacion("Inglés Técnico", "Exposición", "Miércoles 09/12", 2),
-            Evaluacion("Redes Inalámbricas", "Certamen", "Jueves 10/12", 0),
-            Evaluacion("Programación Orientada a Objetos", "Examen", "Viernes 11/12", 4),
-            Evaluacion("Ciberseguridad", "Prueba", "Lunes 14/12", 1)
-        )
-    }
+    // La lista ahora se llena con lo que hay en Firestore
+    private val evaluaciones = mutableListOf<Evaluacion>()
 
     private lateinit var adaptador: EvaluacionAdapter
 
@@ -44,10 +37,38 @@ class ListaActivity : AppCompatActivity() {
         rvEvaluaciones.adapter = adaptador
     }
 
-    // Al volver del Detalle se redibuja la lista (por si se eliminó o completó algo)
+    // Al volver de otra pantalla se leen de nuevo las evaluaciones (por si se agregó, eliminó o completó algo)
     override fun onResume() {
         super.onResume()
-        adaptador.notifyDataSetChanged()
+        cargarEvaluaciones()
+    }
+
+    // Lee usuarios/{uid}/evaluaciones ordenado por ramo
+    private fun cargarEvaluaciones()
+    {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        if (uid == null)
+        {
+            Toast.makeText(this, "No hay sesión iniciada", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid)
+            .collection("evaluaciones")
+            .orderBy("ramo")
+            .get()
+            .addOnSuccessListener { resultado ->
+                evaluaciones.clear()
+                for (doc in resultado.documents)
+                {
+                    evaluaciones.add(Evaluacion.desdeDocumento(doc))
+                }
+                adaptador.notifyDataSetChanged()
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(this, "Error al leer: ${e.message}", Toast.LENGTH_LONG).show()
+            }
     }
 
     fun btnIrAgregarOnClick(view: View)

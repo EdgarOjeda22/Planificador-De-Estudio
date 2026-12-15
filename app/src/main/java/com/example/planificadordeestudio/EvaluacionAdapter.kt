@@ -6,7 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 // El adaptador recibe la lista y arma una fila (item_evaluacion) por cada evaluación
 class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
@@ -51,27 +54,49 @@ class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
             holder.txtEstado.visibility = View.GONE
         }
 
-        // Botón +1 h: suma una hora solo a esta fila y muestra el número nuevo
+        // Botón +1 h: suma una hora y la guarda en Firestore
         holder.btnSumarHora.setOnClickListener {
-            evaluacion.horasEstudiadas = evaluacion.horasEstudiadas + 1
-            holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
+            guardarHoras(holder, evaluacion, evaluacion.horasEstudiadas + 1)
         }
 
-        // Botón -1 h: resta una hora, sin bajar de 0
+        // Botón -1 h: resta una hora (sin bajar de 0) y la guarda en Firestore
         holder.btnRestarHora.setOnClickListener {
             if (evaluacion.horasEstudiadas > 0)
             {
-                evaluacion.horasEstudiadas = evaluacion.horasEstudiadas - 1
-                holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
+                guardarHoras(holder, evaluacion, evaluacion.horasEstudiadas - 1)
             }
         }
 
-        // Tocar la fila completa: abre el Detalle indicando qué posición se tocó
+        // Tocar la fila completa: abre el Detalle mandando el id del documento
         holder.itemView.setOnClickListener {
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
-            intent.putExtra("posicion", holder.adapterPosition)
+            intent.putExtra("id", evaluacion.id)
             contexto.startActivity(intent)
         }
+    }
+
+    // Guarda las horas nuevas con update() y, si sale bien, actualiza el número en pantalla
+    private fun guardarHoras(holder: FilaViewHolder, evaluacion: Evaluacion, nuevasHoras: Long)
+    {
+        val contexto = holder.itemView.context
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        if (uid == null)
+        {
+            Toast.makeText(contexto, "No hay sesión iniciada", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        FirebaseFirestore.getInstance()
+            .collection("usuarios").document(uid)
+            .collection("evaluaciones").document(evaluacion.id)
+            .update("horas_estudiadas", nuevasHoras)
+            .addOnSuccessListener {
+                evaluacion.horasEstudiadas = nuevasHoras
+                holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(contexto, "Error al guardar: ${e.message}", Toast.LENGTH_LONG).show()
+            }
     }
 }

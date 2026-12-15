@@ -22,6 +22,13 @@
             android:layout_marginBottom="16dp"
             android:text="@string/titulo_agregar" />
 
+        <EditText
+            android:id="@+id/edtRamo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_ramo"
+            android:inputType="text" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -39,20 +46,28 @@
             android:entries="@array/tipos_evaluacion" />
 
         <EditText
-            android:id="@+id/edtBuscar"
+            android:id="@+id/edtFecha"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="@string/hint_buscar"
+            android:hint="@string/hint_fecha"
             android:inputType="text" />
 
+        <EditText
+            android:id="@+id/edtHoras"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_horas"
+            android:inputType="number" />
+
         <Button
-            android:id="@+id/btnBuscar"
+            android:id="@+id/btnGuardar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="@string/btn_buscar"
-            android:onClick="btnBuscarOnClick" />
+            android:text="@string/btn_guardar"
+            android:onClick="btnGuardarOnClick" />
 
         <Button
             android:id="@+id/btnVolver"

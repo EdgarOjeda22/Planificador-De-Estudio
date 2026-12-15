@@ -33,10 +33,12 @@
     <string name="btn_restar_hora">-1 h</string>
 
     <!-- Pantalla de agregar -->
-    <string name="titulo_agregar">Buscar Evaluación</string>
+    <string name="titulo_agregar">Nueva Evaluación</string>
     <string name="label_tipo_evaluacion">Tipo de evaluación</string>
-    <string name="hint_buscar">Ramo a buscar</string>
-    <string name="btn_buscar">Buscar</string>
+    <string name="hint_ramo">Ramo</string>
+    <string name="hint_fecha">Fecha (por ejemplo 15/12/2026)</string>
+    <string name="hint_horas">Horas estudiadas</string>
+    <string name="btn_guardar">Guardar</string>
     <string name="btn_volver">Volver</string>
     <string-array name="tipos_evaluacion">
         <item>Prueba</item>
@@ -66,5 +68,12 @@
     <string name="opcion_quiz">Quiz de práctica</string>
     <string name="btn_preguntar_ia">Preguntar a la IA</string>
     <string name="label_respuesta_ia">Respuesta</string>
+    <string name="ia_pensando">Pensando…</string>
+    <string name="ia_sin_sesion">No hay sesión iniciada</string>
+    <string name="ia_error">No se pudo obtener la respuesta de la IA</string>
+    <string name="ia_sin_registros">Todavía no tienes evaluaciones guardadas. Agrega una para poder usar el asistente.</string>
+    <string name="ia_modelo" translatable="false">gemini-3.5-flash-lite</string>
+    <!-- %1$s = la petición del estudiante, %2$s = la lista de registros -->
+    <string name="ia_instruccion">Eres un asistente de estudio.\n\nPetición del estudiante: %1$s\n\nRegistros de evaluaciones:\n%2$s\nReglas:\n- Usa solo los registros entregados.\n- Responde en español.\n- No uses Markdown.\n- No incluyas correo, UID ni datos personales.</string>
     <string name="respuesta_ia_ejemplo">Ejemplo: Un dispositivo IoT es cualquier objeto físico conectado a internet que puede enviar o recibir datos, como un sensor o un smartwatch.</string>
 </resources>
