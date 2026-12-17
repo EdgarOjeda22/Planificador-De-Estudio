@@ -70,7 +70,7 @@ class AgregarActivity : AppCompatActivity() {
             "ramo" to ramo,
             "tipo" to tipo,
             "fecha" to fecha,
-            "horas_estudiadas" to horas,
+            "horasEstudiadas" to horas,
             "completada" to false
         )
 

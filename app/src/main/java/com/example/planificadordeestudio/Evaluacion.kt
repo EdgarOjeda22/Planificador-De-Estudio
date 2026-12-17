@@ -22,7 +22,7 @@ data class Evaluacion(
                 ramo = doc.getString("ramo") ?: "",
                 tipo = doc.getString("tipo") ?: "",
                 fecha = doc.getString("fecha") ?: "",
-                horasEstudiadas = doc.getLong("horas_estudiadas") ?: 0L,
+                horasEstudiadas = doc.getLong("horasEstudiadas") ?: 0L,
                 completada = doc.getBoolean("completada") ?: false
             )
         }

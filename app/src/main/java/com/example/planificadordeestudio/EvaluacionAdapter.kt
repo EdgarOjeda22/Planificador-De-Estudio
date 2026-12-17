@@ -42,7 +42,7 @@ class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
         val evaluacion = evaluaciones[position]
         holder.txtRamo.text = evaluacion.ramo
         holder.txtTipoFecha.text = "${evaluacion.tipo} · ${evaluacion.fecha}"
-        holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
+        holder.txtHoras.text = "HorasEstudiadas: ${evaluacion.horasEstudiadas}"
 
         // Si está completada se muestra el aviso; si no, el texto queda oculto
         if (evaluacion.completada)
@@ -90,10 +90,10 @@ class EvaluacionAdapter(private val evaluaciones: List<Evaluacion>) :
         FirebaseFirestore.getInstance()
             .collection("usuarios").document(uid)
             .collection("evaluaciones").document(evaluacion.id)
-            .update("horas_estudiadas", nuevasHoras)
+            .update("horasEstudiadas", nuevasHoras)
             .addOnSuccessListener {
                 evaluacion.horasEstudiadas = nuevasHoras
-                holder.txtHoras.text = "Horas estudiadas: ${evaluacion.horasEstudiadas}"
+                holder.txtHoras.text = "HorasEstudiadas: ${evaluacion.horasEstudiadas}"
             }
             .addOnFailureListener { e ->
                 Toast.makeText(contexto, "Error al guardar: ${e.message}", Toast.LENGTH_LONG).show()
